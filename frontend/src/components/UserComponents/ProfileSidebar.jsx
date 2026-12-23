@@ -17,13 +17,13 @@ const ProfileSidebar = ({ active,setActive }) => {
     
     async function logoutHandler(){
         try {
-            const res = await axios.get(`${server}/user/logout`, {
+            const res = await axios.get(`${server}/user/logout-user`, {
                 withCredentials: true,
             })
             if(res.data.success) {
                 toast.success(res.data.message)
                 window.location.reload(true)
-                navigate('/login-user')
+                navigate('/login-user', {replace: true})
             }
         } catch (err) {
             toast.error("Try again Later")
