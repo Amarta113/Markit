@@ -33,9 +33,9 @@ const ShopInfo = ({ isOwner }) => {
     async function logoutHandler() {
         try {
             setIsLoading(true)
-            const res = await axios.get(`${server}/seller/seller-logout`,
+            const res = await axios.get(`${server}/seller/logout-seller`,
                 {
-                    withCredential: true
+                    withCredentials: true
                 })
             if (res.data.success) {
                 window.location.href = '/shop-create'
