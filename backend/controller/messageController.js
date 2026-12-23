@@ -19,7 +19,7 @@ export const createNewMessage = catchAsyncError(async (req, res, next) => {
             conversationId: messageData.conversationId,
             text: messageData.text,
             sender: messageData.senderId,
-            images: messageData.images ? messagesData.images : undefined
+            images: messageData.images ? messageData.images : undefined
         })
         await message.save()
 
@@ -28,7 +28,7 @@ export const createNewMessage = catchAsyncError(async (req, res, next) => {
             message
         })
     } catch (error) {
-        return next(new ErrorHandler(error.response.message), 500)
+        return next(new ErrorHandler(error.message), 500)
     }
 })
 
@@ -43,6 +43,6 @@ export const getAllMessages = catchAsyncError(async(req, res, next) => {
             messages
         })
     } catch(error){
-        return next(new ErrorHandler(error.response.message), 500)   
+        return next(new ErrorHandler(error.message), 500)   
     }
 })
