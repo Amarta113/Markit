@@ -5,7 +5,7 @@ import Conversation from "../models/conversation.js";
 export const createNewConversation = (async (req, res, next) => {
     try {
         const { groupTitle, userId, sellerId } = req.body
-        const isConversationExist = await Conversation.findOn({ groupTitle })
+        const isConversationExist = await Conversation.findOne({ groupTitle })
 
         if (isConversationExist) {
             const conversation = isConversationExist
@@ -24,7 +24,7 @@ export const createNewConversation = (async (req, res, next) => {
             })
         }
     } catch (error) {
-        return next(new ErrorHandler(error.response.message, 500))
+        return next(new ErrorHandler(error.message, 500))
     }
 })
 
@@ -41,7 +41,8 @@ export const getAllConversationSeller = catchAsyncError(async (req, res, next) =
             conversations
         })
     } catch (error) {
-        return next(new ErrorHandler(error.response.message), 500)
+        console.log(error)
+        return next(new ErrorHandler(error.message), 500)
     }
 })
 
@@ -59,7 +60,7 @@ export const updateLastMessage = catchAsyncError(async (req, res, next) => {
             conversation
         })
     } catch (error) {
-        return next(new ErrorHandler(error.response.message), 500)
+        return next(new ErrorHandler(error.message, 500))
     }
 })
 
@@ -75,7 +76,7 @@ export const getAllConversationUser = catchAsyncError(async (req, res, next) => 
             success: true,
             conversations
         })
-    }catch (error) {
-
+        } catch (error) {
+            return next(new ErrorHandler(error.message, 500))
         }
     })
