@@ -81,10 +81,12 @@ const ProductDetails = ({ data }) => {
             const groupTitle = data?._id + user._id
             const userId = user._id
             const sellerId = data?.shop._id
-            await axios.post(`${server}/conversation/create-new-conversation`, {
+            await axios.post(`${server}/conversation/create-new-conversation`, 
+                {
                 groupTitle, userId, sellerId
-            }).then((res) => {
-                navigate(`/conversation/${res.data.conversation._id}`)
+            }, { withCredentials: true } // needed if you use cookie auth 
+            ).then((res) => {
+                navigate(`/conversation/${res.data?.conversation._id}`)
             }).catch((error) => {
                 toast.error(error.response.data.message)
             })
