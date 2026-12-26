@@ -42,7 +42,7 @@ export const getAllConversationSeller = catchAsyncError(async (req, res, next) =
         })
     } catch (error) {
         console.log(error)
-        return next(new ErrorHandler(error.message), 500)
+        return next(new ErrorHandler(error.message, 500))
     }
 })
 
@@ -53,7 +53,7 @@ export const updateLastMessage = catchAsyncError(async (req, res, next) => {
         const conversation = await Conversation.findByIdAndUpdate(req.params.id, {
             lastMessage,
             lastMessageId
-        })
+        }, { new: true })
 
         res.status(201).json({
             success: true,
